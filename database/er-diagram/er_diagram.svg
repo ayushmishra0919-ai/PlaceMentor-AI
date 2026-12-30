@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1180" height="760" fill="#f8fafc"/>
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#0f172a">PlaceMentor AI — Relational Database ER Diagram (MySQL 8.0 / InnoDB)</text>
+  <text x="40" y="64" font-size="12" fill="#64748b">16 normalized tables with Primary Keys (PK), Foreign Keys (FK), Unique Constraints (UK), and Cascade Integrity</text>
+
+  <!-- Connection lines -->
+  <g stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <!-- users -> students / officers / reset_tokens -->
+    <path d="M 220 155 L 300 155"/>
+    <path d="M 130 225 L 130 275"/>
+    <path d="M 220 190 L 260 190 L 260 325 L 300 325"/>
+    <!-- students -> profile tables -->
+    <path d="M 480 125 L 555 125"/>
+    <path d="M 480 155 L 520 155 L 520 245 L 555 245"/>
+    <path d="M 480 185 L 510 185 L 510 365 L 555 365"/>
+    <path d="M 390 250 L 390 475 L 555 475"/>
+    <!-- students -> applications / ai -->
+    <path d="M 480 215 L 500 215 L 500 595 L 555 595"/>
+    <path d="M 350 250 L 350 615 L 300 615"/>
+    <!-- companies -> drives -> applications -> rounds -->
+    <path d="M 960 155 L 960 225"/>
+    <path d="M 860 315 L 820 315 L 820 595 L 745 595"/>
+    <path d="M 745 640 L 860 640"/>
+    <!-- drives -> ai -->
+    <path d="M 860 365 L 790 365 L 790 495 L 745 495"/>
+    <!-- test_cases -> test_executions -->
+    <path d="M 220 510 L 300 510"/>
+  </g>
+
+  <!-- Helper entity boxes -->
+  <!-- users -->
+  <g transform="translate(40,95)" filter="url(#shadow)">
+    <rect width="180" height="130" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect width="180" height="30" rx="8" fill="#4f46e5"/>
+    <rect y="22" width="180" height="8" fill="#4f46e5"/>
+    <text x="12" y="20" font-size="12" font-weight="700" fill="#ffffff">users</text>
+    <text x="12" y="50" font-size="11" fill="#0f172a">PK  id (INT)</text>
+    <text x="12" y="68" font-size="11" fill="#0f172a">UK  email (VARCHAR)</text>
+    <text x="12" y="86" font-size="11" fill="#475569">    password_hash</text>
+    <text x="12" y="104" font-size="11" fill="#475569">    role (student|officer)</text>
+    <text x="12" y="122" font-size="11" fill="#475569">    full_name, is_active</text>
+  </g>
+
+  <!-- password_reset_tokens -->
+  <g transform="translate(40,275)" filter="url(#shadow)">
+    <rect width="180" height="105" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect width="180" height="28" rx="8" fill="#334155"/>
+    <rect y="20" width="180" height="8" fill="#334155"/>
+    <text x="12" y="19" font-size="11" font-weight="700" fill="#ffffff">password_reset_tokens</text>
+    <text x="12" y="48" font-size="11" fill="#0f172a">PK  id</text>
+    <text x="12" y="66" font-size="11" fill="#0f172a">FK  user_id → users.id</text>
+    <text x="12" y="84" font-size="11" fill="#475569">UK  token_hash</text>
+    <text x="12" y="99" font-size="11" fill="#475569">    expires_at, used_at</text>
+  </g>
+
+  <!-- placement_officers -->
+  <g transform="translate(300,275)" filter="url(#shadow)">
+    <rect width="180" height="115" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+    <rect width="180" height="28" rx="8" fill="#4338ca"/>
+    <rect y="20" width="180" height="8" fill="#4338ca"/>
+    <text x="12" y="19" font-size="11" font-weight="700" fill="#ffffff">placement_officers</text>
+    <text x="12" y="48" font-size="11" fill="#0f172a">PK  id</text>
+    <text x="12" y="66" font-size="11" fill="#0f172a">FK  user_id (UK)</text>
+    <text x="12" y="84" font-size="11" fill="#475569">UK  employee_id</text>
+    <text x="12" y="102" font-size="11" fill="#475569">    department, designation</text>
+  </g>
+
+  <!-- students -->
+  <g transform="translate(300,95)" filter="url(#shadow)">
+    <rect width="180" height="155" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect width="180" height="30" rx="8" fill="#0284c7"/>
+    <rect y="22" width="180" height="8" fill="#0284c7"/>
+    <text x="12" y="20" font-size="12" font-weight="700" fill="#ffffff">students</text>
+    <text x="12" y="50" font-size="11" fill="#0f172a">PK  id</text>
+    <text x="12" y="68" font-size="11" fill="#0f172a">FK  user_id (UK)</text>
+    <text x="12" y="86" font-size="11" fill="#0f172a">UK  roll_number</text>
+    <text x="12" y="104" font-size="11" fill="#475569">    branch, grad_year, cgpa</text>
+    <text x="12" y="122" font-size="11" fill="#475569">    active_backlogs, internships</text>
+    <text x="12" y="140" font-size="11" fill="#475569">    placement_status, pkg_lpa</text>
+  </g>
+
+  <!-- student_skills -->
+  <g transform="translate(555,95)" filter="url(#shadow)">
+    <rect width="190" height="95" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect width="190" height="26" rx="8" fill="#0369a1"/>
+    <rect y="18" width="190" height="8" fill="#0369a1"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">student_skills</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK student_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">UK  (student_id, skill_name)</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    category, proficiency</text>
+  </g>
+
+  <!-- certifications & projects -->
+  <g transform="translate(555,205)" filter="url(#shadow)">
+    <rect width="190" height="95" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect width="190" height="26" rx="8" fill="#0369a1"/>
+    <rect y="18" width="190" height="8" fill="#0369a1"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">certifications</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK student_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    title, issuer, issue_date</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    credential_url</text>
+  </g>
+
+  <g transform="translate(555,315)" filter="url(#shadow)">
+    <rect width="190" height="95" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect width="190" height="26" rx="8" fill="#0369a1"/>
+    <rect y="18" width="190" height="8" fill="#0369a1"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">projects</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK student_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    title, description</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    tech_stack, project_url</text>
+  </g>
+
+  <!-- ai tables -->
+  <g transform="translate(555,430)" filter="url(#shadow)">
+    <rect width="190" height="110" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect width="190" height="26" rx="8" fill="#7c3aed"/>
+    <rect y="18" width="190" height="8" fill="#7c3aed"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">ai_recommendations / gaps</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK student_id, drive_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    similarity_score / readiness</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    matching / missing skills</text>
+    <text x="12" y="98" font-size="11" fill="#475569">    learning_priorities_json</text>
+  </g>
+
+  <!-- resume_records -->
+  <g transform="translate(110,580)" filter="url(#shadow)">
+    <rect width="190" height="100" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect width="190" height="26" rx="8" fill="#6d28d9"/>
+    <rect y="18" width="190" height="8" fill="#6d28d9"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">resume_records</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK student_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    original/stored_filename</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    extracted_text, analysis_json</text>
+  </g>
+
+  <!-- applications -->
+  <g transform="translate(555,565)" filter="url(#shadow)">
+    <rect width="190" height="125" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <rect width="190" height="28" rx="8" fill="#059669"/>
+    <rect y="20" width="190" height="8" fill="#059669"/>
+    <text x="12" y="19" font-size="11" font-weight="700" fill="#ffffff">applications</text>
+    <text x="12" y="47" font-size="11" fill="#0f172a">PK  id</text>
+    <text x="12" y="65" font-size="11" fill="#0f172a">FK  student_id, drive_id (UK)</text>
+    <text x="12" y="83" font-size="11" fill="#475569">    status, eligibility_status</text>
+    <text x="12" y="101" font-size="11" fill="#475569">    match_score, offered_pkg</text>
+    <text x="12" y="116" font-size="11" fill="#475569">    applied_at, updated_at</text>
+  </g>
+
+  <!-- companies -->
+  <g transform="translate(860,95)" filter="url(#shadow)">
+    <rect width="260" height="120" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect width="260" height="28" rx="8" fill="#d97706"/>
+    <rect y="20" width="260" height="8" fill="#d97706"/>
+    <text x="12" y="19" font-size="12" font-weight="700" fill="#ffffff">companies</text>
+    <text x="12" y="48" font-size="11" fill="#0f172a">PK  id</text>
+    <text x="12" y="66" font-size="11" fill="#0f172a">UK  name | industry | location</text>
+    <text x="12" y="84" font-size="11" fill="#475569">    website, description</text>
+    <text x="12" y="102" font-size="11" fill="#475569">    hr_contact_name, hr_contact_email</text>
+  </g>
+
+  <!-- placement_drives -->
+  <g transform="translate(860,245)" filter="url(#shadow)">
+    <rect width="260" height="165" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect width="260" height="28" rx="8" fill="#b45309"/>
+    <rect y="20" width="260" height="8" fill="#b45309"/>
+    <text x="12" y="19" font-size="12" font-weight="700" fill="#ffffff">placement_drives</text>
+    <text x="12" y="48" font-size="11" fill="#0f172a">PK  id | FK company_id</text>
+    <text x="12" y="66" font-size="11" fill="#475569">    job_title, job_type, package_lpa</text>
+    <text x="12" y="84" font-size="11" fill="#475569">    academic_year, status, openings</text>
+    <text x="12" y="102" font-size="11" fill="#475569">    min_cgpa, max_backlogs</text>
+    <text x="12" y="120" font-size="11" fill="#475569">    eligible_branches, grad_years</text>
+    <text x="12" y="138" font-size="11" fill="#475569">    required_skills, deadline</text>
+    <text x="12" y="155" font-size="11" fill="#475569">    job_description</text>
+  </g>
+
+  <!-- recruitment_rounds -->
+  <g transform="translate(860,575)" filter="url(#shadow)">
+    <rect width="260" height="115" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+    <rect width="260" height="28" rx="8" fill="#047857"/>
+    <rect y="20" width="260" height="8" fill="#047857"/>
+    <text x="12" y="19" font-size="11" font-weight="700" fill="#ffffff">recruitment_rounds</text>
+    <text x="12" y="48" font-size="11" fill="#0f172a">PK  id | FK application_id</text>
+    <text x="12" y="66" font-size="11" fill="#475569">    round_number, round_name</text>
+    <text x="12" y="84" font-size="11" fill="#475569">    scheduled_date, status</text>
+    <text x="12" y="102" font-size="11" fill="#475569">    feedback</text>
+  </g>
+
+  <!-- QA tables -->
+  <g transform="translate(40,450)" filter="url(#shadow)">
+    <rect width="180" height="105" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+    <rect width="180" height="26" rx="8" fill="#e11d48"/>
+    <rect y="18" width="180" height="8" fill="#e11d48"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">test_cases</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | UK case_code</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    module, scenario, priority</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    status, automated</text>
+    <text x="12" y="96" font-size="11" fill="#475569">    expected/actual_result</text>
+  </g>
+
+  <g transform="translate(300,450)" filter="url(#shadow)">
+    <rect width="180" height="105" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+    <rect width="180" height="26" rx="8" fill="#be123c"/>
+    <rect y="18" width="180" height="8" fill="#be123c"/>
+    <text x="12" y="18" font-size="11" font-weight="700" fill="#ffffff">test_executions</text>
+    <text x="12" y="45" font-size="11" fill="#0f172a">PK  id | FK test_case_id</text>
+    <text x="12" y="63" font-size="11" fill="#475569">    status, actual_result</text>
+    <text x="12" y="81" font-size="11" fill="#475569">    execution_type, duration_ms</text>
+    <text x="12" y="96" font-size="11" fill="#475569">    executed_by, executed_at</text>
+  </g>
+</svg>
